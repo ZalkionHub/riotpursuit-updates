@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "2.0.4",
-  "buildNumber": 33,
+  "version": "3.0.2",
+  "buildNumber": 36,
   "packageName": "com.riotpursuit.riotpursuit_members",
   "certificateSha256": "d6ec0e23e0b9d82c69e812708d479d8741fc2b3168c76d9e41a2fb6312af412d",
-  "publishedAt": "2026-10-14T13:59:54Z",
-  "notes": "Icono de Android corregido: logotipo blanco sobre fondo oscuro, capas adaptables y silueta para los temas del sistema.",
+  "publishedAt": "2026-12-02T21:58:31Z",
+  "notes": "Avisos de administración para nuevas candidaturas y recordatorios de tareas pendientes cada cuatro horas.",
   "artifacts": {
     "armeabi-v7a": {
-      "versionCode": 1033,
-      "size": 58773676,
-      "sha256": "17e238472d3af8d6dbf9654e95f7349ed29f720202a5ab9f936daccc62481b75",
-      "url": "https://github.com/ZalkionFX/riotpursuit-updates/releases/download/v2.0.4/RiotPursuit-2.0.4-armeabi-v7a.apk"
+      "versionCode": 1036,
+      "size": 58843284,
+      "sha256": "98750a2d95219910d1763f36c380368d76c44268e78fa2e61f6c9555526c1363",
+      "url": "https://github.com/ZalkionFX/riotpursuit-updates/releases/download/v3.0.2/RiotPursuit-3.0.2-armeabi-v7a.apk"
     },
     "arm64-v8a": {
-      "versionCode": 2033,
-      "size": 77668162,
-      "sha256": "82fc5a809e55b9fc2c130b80247f7f3ca59929d6596cf12107f0c75abbf1b897",
-      "url": "https://github.com/ZalkionFX/riotpursuit-updates/releases/download/v2.0.4/RiotPursuit-2.0.4-arm64-v8a.apk"
+      "versionCode": 2036,
+      "size": 77721386,
+      "sha256": "710b390c0322ab79ba568c4bd0b64c30d042c00a3ae2dcc05c4f61423f01559a",
+      "url": "https://github.com/ZalkionFX/riotpursuit-updates/releases/download/v3.0.2/RiotPursuit-3.0.2-arm64-v8a.apk"
     },
     "x86_64": {
-      "versionCode": 4033,
-      "size": 83228535,
-      "sha256": "c584bea53b575e35b840d82fbd236807408675db39bf49600009d5eb7f8f202c",
-      "url": "https://github.com/ZalkionFX/riotpursuit-updates/releases/download/v2.0.4/RiotPursuit-2.0.4-x86_64.apk"
+      "versionCode": 4036,
+      "size": 83281759,
+      "sha256": "a89b698126785eed14e381b2ffda9d6ee006a270d63a786c71f1c0b23123eb1a",
+      "url": "https://github.com/ZalkionFX/riotpursuit-updates/releases/download/v3.0.2/RiotPursuit-3.0.2-x86_64.apk"
     }
   }
 }
