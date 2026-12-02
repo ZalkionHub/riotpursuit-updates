@@ -5,7 +5,9 @@ import { Readable, Transform } from 'node:stream';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 
-const repo = 'ZalkionFX/riotpursuit-updates';
+const repo = 'ZalkionHub/riotpursuit-updates';
+// Installed versions trust the original download path. GitHub redirects it to this repository.
+const compatibleDownloadRepo = 'ZalkionFX/riotpursuit-updates';
 const token = process.env.GITHUB_TOKEN;
 if (process.env.GITHUB_REPOSITORY !== repo || !token) throw Error('This publisher runs only in the official repository.');
 const tag = process.env.RELEASE_TAG;
@@ -28,7 +30,11 @@ const tools = path.join(sdkTools, readdirSync(sdkTools).filter(name => /^\d+\.\d
 const temporary = path.join(process.env.RUNNER_TEMP, 'riot-apk-verification'); mkdirSync(temporary, { recursive: true });
 for (const [abi, offset] of [['armeabi-v7a', 1000], ['arm64-v8a', 2000], ['x86_64', 4000]]) {
   const artifact = manifest.artifacts?.[abi];
-  const asset = release.assets.find(item => item.browser_download_url === artifact?.url);
+  const asset = release.assets.find(item => {
+    const suffix = `/releases/download/${tag}/${item.name}`;
+    return item.browser_download_url === `https://github.com/${repo}${suffix}` &&
+      artifact?.url === `https://github.com/${compatibleDownloadRepo}${suffix}`;
+  });
   if (!asset || artifact.size !== asset.size || artifact.size < 1_000_000 || artifact.size > 350_000_000 || artifact.versionCode !== offset + manifest.buildNumber || !/^[a-f0-9]{64}$/.test(artifact.sha256) || !asset.name.endsWith('.apk')) throw Error(`Invalid ${abi} artifact.`);
   const response = await fetch(asset.browser_download_url);
   if (!response.ok || !response.body) throw Error(`Download failed: ${abi}`);
